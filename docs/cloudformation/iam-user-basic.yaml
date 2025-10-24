@@ -1,0 +1,13 @@
+---
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Basic IAM User Creation
+Metadata:
+  Author: Iván Portillo
+  Description: CloudFormation template for creating a basic IAM user
+  DateCreated: '2025-10-17'
+  Version: '1.0'
+Resources:
+  MyIAMUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: BasicUser-yaml

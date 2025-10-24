@@ -1,0 +1,37 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Metadata:
+  Author: PortilloDev
+  Description: CloudFormation Lab Exercise Template
+  Version: '1.0'
+Resources:
+  GrootUser:
+    Type: 'AWS::IAM::User'
+    Properties:
+      UserName: groot
+      Tags:
+        - Key: Guardian
+          Value: "Galaxia"
+        - Key: Tipo
+          Value: "Flora Colosal"
+  AvengersGroup:
+    Type: 'AWS::IAM::Group'
+  AssociationUserToGroup:
+    Type: 'AWS::IAM::UserToGroupAddition'
+    Properties:
+      GroupName: !Ref AvengersGroup
+      Users:
+        - !Ref GrootUser
+  Policy:
+    Type: 'AWS::IAM::Policy'
+    Properties:
+      PolicyName: S3ListBucketsPolicy
+      Groups:
+        - !Ref AvengersGroup
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: Statement1
+            Effect: Allow
+            Action:
+              - s3:ListAllMyBuckets
+            Resource: "*"
